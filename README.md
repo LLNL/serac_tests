@@ -1,22 +1,22 @@
-# <img src="https://github.com/llnl/serac/blob/develop/share/serac/logo/serac-logo-blue.png?raw=true" width="150" alt="Serac"/>
+# <img src="https://github.com/llnl/smith/blob/develop/share/smith/logo/smith-logo-orange.png?raw=true" width="150" alt="Smith"/>
 
 [![License](https://img.shields.io/badge/license-BSD%203--Clause-blue.svg)](./LICENSE)
 
-This repository stores test data for the Serac project.
+This repository stores test data for the Smith project.
 
 Links
 -----
 
- * Serac repo: https://github.com/LLNL/serac
+ * Smith repo: https://github.com/LLNL/smith
 
 License
 -------
 
-Copyright (c) 2019-2021, Lawrence Livermore National Security, LLC. 
+Copyright (c) 2019-2025 Lawrence Livermore National Security, LLC. 
 Produced at the Lawrence Livermore National Laboratory.
 
-Copyrights and patents in the Serac project are retained by contributors.
-No copyright assignment is required to contribute to Serac.
+Copyrights and patents in the Smith project are retained by contributors.
+No copyright assignment is required to contribute to Smith.
 
 See [LICENSE](./LICENSE) for details.
 

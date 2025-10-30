@@ -1,6 +1,6 @@
 ##############################################################################
-# Copyright (c) 2019-2023, Lawrence Livermore National Security, LLC and
-# other Serac Project Developers. See the top-level COPYRIGHT file for details.
+# Copyright (c) Lawrence Livermore National Security, LLC and
+# other Smith Project Developers. See the top-level COPYRIGHT file for details.
 #
 # SPDX-License-Identifier: (BSD-3-Clause)
 ##############################################################################
@@ -22,54 +22,54 @@ glue(keep=True)
 #
 
 # Check for required environment variables
-for var in ["ATS_SERAC_BIN_DIR", "ATS_SERAC_REPO_DIR", "ATS_SERAC_BASELINE"]:
+for var in ["ATS_SMITH_BIN_DIR", "ATS_SMITH_REPO_DIR", "ATS_SMITH_BASELINE"]:
     if not os.environ.get(var):
         print("ERROR: Required environment variable not found: {0}".format(var))
         sys.exit(1)
 
 # Helpful directories
-serac_bin_dir = os.environ.get("ATS_SERAC_BIN_DIR")
-serac_repo_dir = os.environ.get("ATS_SERAC_REPO_DIR")
+smith_bin_dir = os.environ.get("ATS_SMITH_BIN_DIR")
+smith_repo_dir = os.environ.get("ATS_SMITH_REPO_DIR")
 
 # Flags
-serac_baseline = os.environ.get("ATS_SERAC_BASELINE")
-if "," in serac_baseline:
-    serac_baseline = serac_baseline.split(",")
-elif serac_baseline != "none" and serac_baseline != "all":
+smith_baseline = os.environ.get("ATS_SMITH_BASELINE")
+if "," in smith_baseline:
+    smith_baseline = smith_baseline.split(",")
+elif smith_baseline != "none" and smith_baseline != "all":
     # Put baseline in List if single baseline
-    serac_baseline = [serac_baseline]
+    smith_baseline = [smith_baseline]
 
 #
 # Add variables to be used in individually sourced test files with define()
 #
 
 # Path to integration tests
-serac_integration_test_dir = os.path.join(serac_repo_dir, "tests", "integration")
-define(serac_integration_test_dir=serac_integration_test_dir)
+smith_integration_test_dir = os.path.join(smith_repo_dir, "tests", "integration")
+define(smith_integration_test_dir=smith_integration_test_dir)
 
-# Path to serac driver
-serac_path = os.path.join(serac_bin_dir, "serac")
-define(serac_path=serac_path)
-
-# Path to input files directory
-serac_input_files_dir = os.path.join(serac_repo_dir, "data", "input_files")
-define(serac_input_files_dir=serac_input_files_dir)
+# Path to Smith driver
+smith_path = os.path.join(smith_bin_dir, "smith")
+define(smith_path=smith_path)
 
 # Path to input files directory
-serac_test_scripts_dir = os.path.join(serac_repo_dir, "scripts", "testing")
-define(serac_test_scripts_dir=serac_test_scripts_dir)
+smith_input_files_dir = os.path.join(smith_repo_dir, "data", "input_files")
+define(smith_input_files_dir=smith_input_files_dir)
+
+# Path to input files directory
+smith_test_scripts_dir = os.path.join(smith_repo_dir, "scripts", "testing")
+define(smith_test_scripts_dir=smith_test_scripts_dir)
 
 # Tolerance checker path
-serac_tolerance_checker = os.path.join(serac_test_scripts_dir, "tolerance_test.py")
-define(serac_tolerance_checker=serac_tolerance_checker)
+smith_tolerance_checker = os.path.join(smith_test_scripts_dir, "tolerance_test.py")
+define(smith_tolerance_checker=smith_tolerance_checker)
 
 # Tolerance json file(s) directory
-serac_tolerance_json = os.path.join(serac_integration_test_dir, "tolerances")
-define(serac_tolerance_json=serac_tolerance_json)
+smith_tolerance_json = os.path.join(smith_integration_test_dir, "tolerances")
+define(smith_tolerance_json=smith_tolerance_json)
 
 # Copy script file path
-serac_copy = os.path.join(serac_integration_test_dir, "copy.sh")
-define(serac_copy=serac_copy)
+smith_copy = os.path.join(smith_integration_test_dir, "copy.sh")
+define(smith_copy=smith_copy)
 
 #
 # Add variables based on a current platform's configuration file
@@ -81,22 +81,22 @@ else:
     platform_name = socket.gethostname().rstrip('1234567890')
 
 # Read/ set configs from file
-serac_config_json = os.path.join(serac_repo_dir, "ats-config", "{0}.json".format(platform_name))
-if os.path.exists(serac_config_json):
-    with open(serac_config_json) as config_file:
+smith_config_json = os.path.join(smith_repo_dir, "ats-config", "{0}.json".format(platform_name))
+if os.path.exists(smith_config_json):
+    with open(smith_config_json) as config_file:
         config_dict = json.load(config_file)
-    serac_cuda_enabled = config_dict["CUDA"]
+    smith_cuda_enabled = config_dict["CUDA"]
 else:
     # Print warning and set default configs
     print("Warning: No config file created for current platform: {0}".format(platform_name))
     print("         Will be setting default configs")
-    print("         Create a configuration file in {0}".format(serac_config_json))
-    serac_cuda_enabled = False
+    print("         Create a configuration file in {0}".format(smith_config_json))
+    smith_cuda_enabled = False
 
-define(serac_cuda_enabled=serac_cuda_enabled)
+define(smith_cuda_enabled=smith_cuda_enabled)
 
 print("Configuration set for {0}:".format(platform_name))
-print(" - Cuda enabled: {0}".format(serac_cuda_enabled))
+print(" - Cuda enabled: {0}".format(smith_cuda_enabled))
 
 #
 # Wrapper for ATS's test()/testif()
@@ -105,7 +105,7 @@ print(" - Cuda enabled: {0}".format(serac_cuda_enabled))
 def tolerance_test(name, input_file, num_mpi_tasks=1, tolerance=0.00001,
     restart_cycle=None):
     """
-    # _serac_tolerance_test_start
+    # _smith_tolerance_test_start
     Adds a test and dependent tolerance check for the given arguments
 
     Parameters
@@ -127,13 +127,13 @@ def tolerance_test(name, input_file, num_mpi_tasks=1, tolerance=0.00001,
     restart_cycle: int, optional
         The cycle to run from and test
         Note: If given a value, it will perform a tolerance test for both the normal
-              serac run and also the restart serac run using the specified cycle
+              Smith run and also the restart Smith run using the specified cycle
         Note: If ats.sh has the baseline option set, it will copy the restart's summary
               file to the restart baseline location.
 
     Note: Paths in this function are relative to where the function is called from
           not this file
-    # _serac_tolerance_test_end
+    # _smith_tolerance_test_end
     """
 
     # Set normal test variables
@@ -151,33 +151,33 @@ def tolerance_test(name, input_file, num_mpi_tasks=1, tolerance=0.00001,
         tolerance_arg = "--tolerance-file={0}".format(tolerance)
 
     # If should baseline...
-    if serac_baseline != "none":
-        if serac_baseline == "all" or name in serac_baseline:
+    if smith_baseline != "none":
+        if smith_baseline == "all" or name in smith_baseline:
             # Remove test from list as they are baselined
-            if name in serac_baseline:
-                serac_baseline.remove(name)
+            if name in smith_baseline:
+                smith_baseline.remove(name)
 
-            # Copy pre-existing normal serac summary file to baseline location
+            # Copy pre-existing normal Smith summary file to baseline location
             copy_args = "{0} {1}".format(normal_test_file, normal_baseline_file)
             test(
-                executable=serac_copy,
+                executable=smith_copy,
                 clas=copy_args,
                 label=name,
                 nosrun=True)
 
-            # Copy pre-existing restart serac summary file to baseline location
+            # Copy pre-existing restart Smith summary file to baseline location
             if restart_cycle is not None:
                 copy_args = "{0} {1}".format(restart_test_file, restart_baseline_file)
                 test(
-                    executable=serac_copy,
+                    executable=smith_copy,
                     clas=copy_args,
                     label="{0}_restart_{1}".format(name, restart_cycle),
                     nosrun=True)
     else:
-        # Run serac normally
+        # Run Smith normally
         normal_test_args = "-i {0} -o {1}".format(input_file, normal_output_dir)
         my_normal_test = test(
-            executable=serac_path,
+            executable=smith_path,
             clas=normal_test_args,
             label=name,
             np=num_mpi_tasks)
@@ -187,27 +187,27 @@ def tolerance_test(name, input_file, num_mpi_tasks=1, tolerance=0.00001,
             normal_baseline_file, normal_test_file, tolerance_arg)
         my_normal_checker = testif(
             my_normal_test,
-            executable=serac_tolerance_checker,
+            executable=smith_tolerance_checker,
             clas=normal_checker_args,
             label=name,
             nosrun=True)
 
         if restart_cycle is not None:
-            # Copy normal serac output to restart location
+            # Copy normal Smith output to restart location
             copy_args = "{0} {1}".format(normal_output_dir, restart_output_dir)
             my_copy = testif(
                 my_normal_checker,
-                executable=serac_copy,
+                executable=smith_copy,
                 clas=copy_args,
                 label=name,
                 nosrun=True)
 
-            # Run serac with restart option
+            # Run Smith with restart option
             restart_test_args = "-i {0} -o {1} -c {2}".format(input_file,
                 restart_output_dir, restart_cycle)
             my_restart_test = testif(
                 my_copy,
-                executable=serac_path,
+                executable=smith_path,
                 clas=restart_test_args,
                 label="{0}_restart_{1}".format(name, restart_cycle),
                 np=num_mpi_tasks)
@@ -217,7 +217,7 @@ def tolerance_test(name, input_file, num_mpi_tasks=1, tolerance=0.00001,
                 restart_baseline_file, restart_test_file, tolerance_arg)
             my_restart_checker = testif(
                 my_restart_test,
-                executable=serac_tolerance_checker,
+                executable=smith_tolerance_checker,
                 clas=restart_checker_args,
                 label=name,
                 nosrun=True)
@@ -228,11 +228,11 @@ define(tolerance_test=tolerance_test)
 # Add individual tests found in subdirectories
 #
 
-test_files = glob.glob(os.path.join(serac_integration_test_dir, "*/*", "*.ats"))
+test_files = glob.glob(os.path.join(smith_integration_test_dir, "*/*", "*.ats"))
 for test_file in test_files:
     source(test_file)
 
 # Check if any tests indicated for baseline by user were not baselined
-if serac_baseline != "none" and serac_baseline != "all":
-    for test_name in serac_baseline:
+if smith_baseline != "none" and smith_baseline != "all":
+    for test_name in smith_baseline:
         print("Warning: Could not find test \"{0}\" to baseline.".format(test_name))

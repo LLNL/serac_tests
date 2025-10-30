@@ -4,7 +4,7 @@
   "curves": 
   {
     "t": 1.0,
-    "serac_temperature": 
+    "smith_temperature": 
     {
       "l1norms": 2.74348481177362,
       "l2norms": 2.3424281469337,
@@ -13,7 +13,7 @@
       "mins": 2.0,
       "maxs": 2.0
     },
-    "serac_velocity": 
+    "smith_velocity": 
     {
       "l1norms": 0.0,
       "l2norms": 0.0,
@@ -22,7 +22,7 @@
       "mins": 0.0,
       "maxs": 0.0
     },
-    "serac_displacement": 
+    "smith_displacement": 
     {
       "l1norms": 0.146409501279414,
       "l2norms": 0.13013498983435,
@@ -32,5 +32,5 @@
       "maxs": 0.111111190330171
     }
   },
-  "sidre_group_name": "serac_summary"
+  "sidre_group_name": "smith_summary"
 }

@@ -4,7 +4,7 @@
   "curves": 
   {
     "t": 1.0,
-    "serac_temperature": 
+    "smith_temperature": 
     {
       "l1norms": 4.09106465190444,
       "l2norms": 2.02263806928016,
@@ -14,5 +14,5 @@
       "maxs": 1.00000562035364
     }
   },
-  "sidre_group_name": "serac_summary"
+  "sidre_group_name": "smith_summary"
 }
