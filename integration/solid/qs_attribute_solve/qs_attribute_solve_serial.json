@@ -4,7 +4,7 @@
   "curves": 
   {
     "t": 1.0,
-    "serac_velocity": 
+    "smith_velocity": 
     {
       "l1norms": 0.0,
       "l2norms": 0.0,
@@ -13,7 +13,7 @@
       "mins": 0.0,
       "maxs": 0.0
     },
-    "serac_displacement": 
+    "smith_displacement": 
     {
       "l1norms": 0.0305176507712669,
       "l2norms": 0.033301151128859,
@@ -23,5 +23,5 @@
       "maxs": 0.03
     }
   },
-  "sidre_group_name": "serac_summary"
+  "sidre_group_name": "smith_summary"
 }
